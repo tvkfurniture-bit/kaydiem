@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * Kaydiem Script Lab — Custom Visual Storytelling & SVG Mockup Components
+ * Kaydiem Script Lab — Custom Visual Storytelling & SVG Mockups
  * File: src/components/visuals/VisualAssets.tsx
  * Dependencies: react, lucide-react, src/types/index.ts
  * ============================================================================
@@ -8,123 +8,117 @@
 
 import React, { useState } from 'react';
 import {
-  Calendar,
+  Activity,
+  Bot,
+  CalendarCheck,
   CheckCircle2,
-  Database,
-  FileText,
+  Cpu,
+  FolderLock,
   Layers,
-  Mail,
   ShieldCheck,
-  Sparkles,
   TrendingUp
 } from 'lucide-react';
 import type { Project } from '../../types';
 
 /**
- * Hero right-column realistic Venture OS Mockup.
- * Grounded dynamically in the real featured Project (when loaded) with zero fake metrics.
+ * Hero Venture OS Mockup — Visually communicates turnkey portfolio & automated operations.
+ * Uses real passed Project fields (or clean architectural labels) with zero fabricated stats.
  */
-export const HeroVentureOSMockup: React.FC<{ featuredProject?: Project }> = ({
-  featuredProject
-}) => {
-  const title = featuredProject?.ProjectName || 'Turnkey SaaS & AI Venture OS';
-  const category = featuredProject?.Category || 'Digital Business Portfolio';
-  const status = featuredProject?.ReadinessLabel || 'Built & Ready to Monetize';
-  const share = featuredProject?.ProfitShare || 'Transparent Profit Share / Buyout';
+export const HeroVentureOSMockup: React.FC<{ featuredProject?: Project }> = ({ featuredProject }) => {
+  const title = featuredProject?.ProjectName || 'Turnkey SaaS Venture OS';
+  const category = featuredProject?.Category || 'SaaS / Automation';
+  const readiness = featuredProject?.ReadinessLabel || 'Turnkey Ready • Partner Open';
+  const share = featuredProject?.ProfitShare || 'Transparent Profit Split';
 
   return (
     <div className="relative mx-auto w-full max-w-xl">
-      {/* Subtle geometric glow behind mockup */}
+      {/* Subtle ambient glow (restrained, high-trust Stripe/Linear style) */}
       <div
         aria-hidden="true"
-        className="absolute -inset-4 rounded-3xl bg-gradient-to-tr from-blue-600/15 via-emerald-500/10 to-slate-900/5 blur-2xl dark:from-blue-500/20 dark:via-emerald-500/10"
+        className="absolute -inset-3 rounded-3xl bg-gradient-to-tr from-blue-600/15 via-emerald-500/10 to-slate-400/10 blur-xl"
       />
-
-      <div className="card-surface relative overflow-hidden border-slate-200/90 shadow-xl dark:border-slate-700/80">
-        {/* Browser chrome bar */}
+      <div className="card-surface relative overflow-hidden border-slate-200/90 shadow-xl dark:border-slate-700">
+        {/* Window Chrome */}
         <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-4 py-2.5 dark:border-slate-800 dark:bg-slate-950">
           <div className="flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-full bg-rose-400" />
             <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
             <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
           </div>
-          <span className="rounded-md bg-white px-3 py-0.5 font-mono text-[11px] text-slate-500 shadow-sm dark:bg-slate-900 dark:text-slate-400">
-            kaydiem-script-lab / venture-os
+          <span className="font-mono text-[11px] font-medium text-slate-500 dark:text-slate-400">
+            kaydiem-venture-os • live architecture
           </span>
-          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-            Live Schema
+          <span className="rounded bg-emerald-100 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+            ₹0 Server Overhead
           </span>
         </div>
 
-        {/* Mockup Workspace */}
         <div className="space-y-4 p-5">
           {/* Active Venture Header */}
-          <div className="flex flex-wrap items-start justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/60">
+          <div className="flex flex-wrap items-start justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-slate-800/40">
             <div>
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">
                 {category}
               </span>
-              <h3 className="mt-0.5 font-display text-lg font-bold text-slate-900 dark:text-white">
+              <h3 className="font-display text-base font-bold text-slate-900 dark:text-white">
                 {title}
               </h3>
-              <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">{status}</p>
+              <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{readiness}</p>
             </div>
-            <span className="rounded-lg bg-slate-900 px-3 py-1.5 font-mono text-xs font-semibold text-white dark:bg-blue-600">
+            <span className="rounded-lg bg-blue-600 px-2.5 py-1 text-xs font-semibold text-white">
               {share}
             </span>
           </div>
 
-          {/* Connected Automation Pipeline */}
-          <div>
-            <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              Automated Partner Onboarding Architecture
-            </p>
-            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-              {[
-                { icon: <Layers className="h-4 w-4 text-blue-600" />, label: 'Dossier & ROI', sub: 'Instant Calc' },
-                { icon: <Calendar className="h-4 w-4 text-indigo-600" />, label: 'Calendar Demo', sub: 'Auto Slot' },
-                { icon: <FileText className="h-4 w-4 text-emerald-600" />, label: 'Drive Vault', sub: 'Deal Room' },
-                { icon: <Mail className="h-4 w-4 text-amber-600" />, label: 'Gmail & Audit', sub: 'Traceable' }
-              ].map((node) => (
-                <div
-                  key={node.label}
-                  className="rounded-lg border border-slate-200 bg-white p-2.5 text-left dark:border-slate-800 dark:bg-slate-900"
-                >
-                  <div className="mb-1.5 inline-flex rounded-md bg-slate-100 p-1.5 dark:bg-slate-800">
-                    {node.icon}
-                  </div>
-                  <p className="text-xs font-semibold text-slate-900 dark:text-white">{node.label}</p>
-                  <p className="text-[10px] text-slate-500 dark:text-slate-400">{node.sub}</p>
+          {/* Deterministic Split + Automation Nodes */}
+          <div className="grid grid-cols-2 gap-3">
+            <div className="rounded-xl border border-slate-200 p-3 dark:border-slate-800">
+              <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                <span>Automation Pipeline</span>
+                <Activity className="h-3.5 w-3.5 text-emerald-500" />
+              </div>
+              <div className="mt-2.5 space-y-1.5 text-xs font-medium text-slate-700 dark:text-slate-200">
+                <div className="flex items-center gap-1.5">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
+                  <span>Lead &amp; Gmail Auto-Dispatch</span>
                 </div>
-              ))}
+                <div className="flex items-center gap-1.5">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
+                  <span>Calendar Demo Sync</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
+                  <span>Drive Deal Room Provision</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="rounded-xl border border-slate-200 p-3 dark:border-slate-800">
+              <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                <span>Revenue Engine</span>
+                <TrendingUp className="h-3.5 w-3.5 text-blue-500" />
+              </div>
+              {/* Clean SVG vector bar chart illustration */}
+              <svg viewBox="0 0 180 72" className="mt-2 w-full" aria-hidden="true">
+                <rect x="6" y="42" width="22" height="24" rx="4" className="fill-slate-200 dark:fill-slate-700" />
+                <rect x="38" y="34" width="22" height="32" rx="4" className="fill-blue-300 dark:fill-blue-800" />
+                <rect x="70" y="24" width="22" height="42" rx="4" className="fill-blue-500" />
+                <rect x="102" y="16" width="22" height="50" rx="4" className="fill-blue-600" />
+                <rect x="134" y="6" width="22" height="60" rx="4" className="fill-emerald-500" />
+              </svg>
+              <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
+                Deterministic ROI &amp; Ledger Model
+              </p>
             </div>
           </div>
 
-          {/* Deterministic Split Bar Visualization */}
-          <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-            <div className="flex items-center justify-between text-xs">
-              <span className="font-semibold text-slate-700 dark:text-slate-200">
-                Deterministic Settlement Engine
-              </span>
-              <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
-                Net = Gross − Verified Costs
-              </span>
-            </div>
-            <div className="mt-3 flex h-3 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
-              <div className="h-full w-[40%] bg-emerald-500" title="Partner Share Model" />
-              <div className="h-full w-[60%] bg-blue-600" title="Technology & Founder Infrastructure" />
-            </div>
-            <div className="mt-2.5 flex items-center justify-between text-[11px] text-slate-600 dark:text-slate-400">
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-emerald-500" />
-                Partner Growth &amp; Sales Share
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-blue-600" />
-                Tech Infrastructure &amp; Support
-              </span>
-            </div>
+          {/* Google Free Stack Status Strip */}
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-slate-900 px-3.5 py-2.5 text-[11px] text-slate-200 dark:bg-slate-950">
+            <span className="inline-flex items-center gap-1.5 font-medium">
+              <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
+              RBAC + Audit Logs Active
+            </span>
+            <span className="font-mono text-slate-400">Apps Script • Sheets • Drive • Gemini</span>
           </div>
         </div>
       </div>
@@ -133,253 +127,325 @@ export const HeroVentureOSMockup: React.FC<{ featuredProject?: Project }> = ({
 };
 
 /**
- * Resilient Venture Cover Banner:
- * Renders remote ImageURL with lazy loading, or gracefully renders a bespoke
- * schematic illustration if the URL is empty or blocked.
+ * Renders Venture Image with automatic custom SVG SaaS Card fallback on error or missing URL.
  */
-export const VentureMediaBanner: React.FC<{
-  project: Pick<Project, 'ProjectID' | 'ProjectName' | 'Category' | 'ImageURL' | 'ReadinessLabel'>;
+export const VentureImageWithFallback: React.FC<{
+  imageUrl?: string;
+  projectName: string;
+  category: string;
   className?: string;
-}> = ({ project, className = 'h-48' }) => {
-  const [imgError, setImgError] = useState(false);
-  const showImage = Boolean(project.ImageURL) && !imgError;
+}> = ({ imageUrl, projectName, category, className = 'h-48 w-full' }) => {
+  const [failed, setFailed] = useState(false);
 
-  if (showImage) {
+  if (imageUrl && !failed) {
     return (
-      <div className={`relative w-full overflow-hidden bg-slate-900 ${className}`}>
-        <img
-          src={project.ImageURL}
-          alt={`${project.ProjectName} preview`}
-          loading="lazy"
-          onError={() => setImgError(true)}
-          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/15 to-transparent" />
-        <span className="absolute bottom-3 left-3 rounded-md bg-slate-950/80 px-2.5 py-1 font-mono text-[11px] font-medium text-white backdrop-blur-sm">
-          {project.ProjectID}
-        </span>
-      </div>
+      <img
+        src={imageUrl}
+        alt={`${projectName} — ${category} product preview`}
+        loading="lazy"
+        onError={() => setFailed(true)}
+        className={`object-cover ${className}`}
+      />
     );
   }
 
   return (
     <div
-      className={`relative flex w-full flex-col justify-between overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-blue-950 p-5 text-white ${className}`}
+      className={`relative flex flex-col justify-between overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-blue-950 p-5 text-white ${className}`}
+      role="img"
+      aria-label={`${projectName} visual preview`}
     >
       <svg
-        aria-hidden="true"
-        viewBox="0 0 320 160"
+        viewBox="0 0 400 200"
         className="pointer-events-none absolute inset-0 h-full w-full opacity-20"
+        aria-hidden="true"
       >
         <defs>
-          <pattern id={`grid-${project.ProjectID}`} width="24" height="24" patternUnits="userSpaceOnUse">
-            <path d="M 24 0 L 0 0 0 24" fill="none" stroke="currentColor" strokeWidth="0.7" />
+          <pattern id="kslGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+            <path d="M 24 0 L 0 0 0 24" fill="none" stroke="white" strokeWidth="0.6" />
           </pattern>
         </defs>
-        <rect width="320" height="160" fill={`url(#grid-${project.ProjectID})`} />
-        <circle cx="265" cy="40" r="48" fill="#2563EB" opacity="0.35" />
-        <circle cx="290" cy="115" r="34" fill="#059669" opacity="0.35" />
+        <rect width="400" height="200" fill="url(#kslGrid)" />
+        <circle cx="330" cy="48" r="54" fill="#2563EB" opacity="0.45" />
+        <circle cx="360" cy="150" r="36" fill="#059669" opacity="0.45" />
       </svg>
 
-      <div className="relative flex items-center justify-between">
-        <span className="rounded-md bg-white/10 px-2.5 py-1 font-mono text-[11px] font-semibold text-blue-200">
-          {project.ProjectID}
+      <div className="relative z-10 flex items-center justify-between">
+        <span className="rounded-md bg-white/15 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider backdrop-blur-sm">
+          {category}
         </span>
-        <span className="rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300">
-          {project.Category}
-        </span>
+        <Layers className="h-5 w-5 text-blue-300" />
       </div>
 
-      <div className="relative">
-        <p className="font-display text-lg font-bold tracking-tight text-white">
-          {project.ProjectName}
-        </p>
-        <p className="mt-0.5 text-xs text-slate-300">{project.ReadinessLabel}</p>
+      <div className="relative z-10">
+        <p className="font-display text-xl font-bold tracking-tight text-white">{projectName}</p>
+        <p className="mt-1 text-xs text-slate-300">Kaydiem Script Lab • Turnkey Venture Asset</p>
       </div>
     </div>
   );
 };
 
 /**
- * Feature Illustration 1: Zero-Server Google Cloud Stack
+ * Four distinct custom illustrations for alternating Homepage feature sections.
  */
-export const FeatureIllustrationArchitecture: React.FC = () => (
-  <div className="card-surface p-6">
-    <div className="mb-4 flex items-center justify-between">
-      <span className="text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">
-        Zero-Overhead Infrastructure
-      </span>
-      <Database className="h-4 w-4 text-slate-400" />
-    </div>
-    <div className="space-y-3">
-      {[
-        { layer: '01 • Edge Static Frontend', detail: 'React + TypeScript on GitHub Pages', badge: '₹0 / mo' },
-        { layer: '02 • Authoritative API Engine', detail: 'Google Apps Script Web App + Triggers', badge: 'Automated' },
-        { layer: '03 • Structured Cloud Store', detail: 'Google Sheets + Drive Vault + Backups', badge: 'Audited' }
-      ].map((item) => (
-        <div
-          key={item.layer}
-          className="flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 dark:border-slate-800 dark:bg-slate-950"
-        >
-          <div>
-            <p className="text-xs font-bold text-slate-900 dark:text-white">{item.layer}</p>
-            <p className="text-xs text-slate-500 dark:text-slate-400">{item.detail}</p>
-          </div>
-          <span className="rounded-md bg-emerald-50 px-2.5 py-1 font-mono text-[11px] font-semibold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
-            {item.badge}
+export const FeatureIllustration: React.FC<{
+  variant: 'architecture' | 'automation' | 'ledger' | 'dealroom';
+}> = ({ variant }) => {
+  if (variant === 'architecture') {
+    return (
+      <div className="card-surface p-6">
+        <div className="mb-4 flex items-center justify-between">
+          <span className="text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+            Zero-Overhead Google Cloud Architecture
           </span>
+          <Cpu className="h-4 w-4 text-blue-600" />
         </div>
-      ))}
-    </div>
-  </div>
-);
-
-/**
- * Feature Illustration 2: Automated Partner Onboarding & Operations
- */
-export const FeatureIllustrationAutomation: React.FC = () => (
-  <div className="card-surface p-6">
-    <div className="mb-4 flex items-center justify-between">
-      <span className="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-        Event-Driven Operations
-      </span>
-      <Sparkles className="h-4 w-4 text-amber-500" />
-    </div>
-    <div className="space-y-3">
-      {[
-        { step: 'Inquiry Captured', desc: 'UTM + Referral attributed, Gmail confirmation dispatched' },
-        { step: 'Calendar Demo Booked', desc: 'Free slot checked automatically & invite sent' },
-        { step: 'Human Deal Approval', desc: 'Drive Deal Room & weekly milestones provisioned' },
-        { step: 'Deterministic Ledger', desc: 'Net profit & partner share computed transparently' }
-      ].map((row, idx) => (
-        <div key={row.step} className="flex items-start gap-3">
-          <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-600 font-mono text-[11px] font-bold text-white">
-            {idx + 1}
-          </div>
-          <div className="flex-1 border-b border-slate-100 pb-2.5 last:border-b-0 last:pb-0 dark:border-slate-800">
-            <p className="text-xs font-bold text-slate-900 dark:text-white">{row.step}</p>
-            <p className="text-xs text-slate-500 dark:text-slate-400">{row.desc}</p>
-          </div>
-          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
-        </div>
-      ))}
-    </div>
-  </div>
-);
-
-/**
- * Feature Illustration 3: Dual Participation Tracks
- */
-export const FeatureIllustrationPartnership: React.FC = () => (
-  <div className="card-surface p-6">
-    <div className="mb-4 flex items-center justify-between">
-      <span className="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
-        Flexible Commercial Entry
-      </span>
-      <ShieldCheck className="h-4 w-4 text-blue-600" />
-    </div>
-    <div className="grid gap-3 sm:grid-cols-2">
-      <div className="rounded-xl border border-blue-200 bg-blue-50/50 p-4 dark:border-blue-900 dark:bg-blue-950/30">
-        <p className="text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-blue-300">
-          Turnkey Acquisition
-        </p>
-        <p className="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
-          100% IP &amp; Codebase Ownership
-        </p>
-        <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
-          Acquire complete software, manuals, and deployment architecture ready to monetize under your own brand.
-        </p>
-      </div>
-      <div className="rounded-xl border border-emerald-200 bg-emerald-50/50 p-4 dark:border-emerald-900 dark:bg-emerald-950/30">
-        <p className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
-          Founding Partnership
-        </p>
-        <p className="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
-          Net Profit-Share Model
-        </p>
-        <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
-          You lead customer acquisition and local demos while Kaydiem Script Lab handles engineering &amp; upgrades.
-        </p>
-      </div>
-    </div>
-  </div>
-);
-
-/**
- * Homepage Section 9: Partner Portal & Admin Command Centre Showcase
- */
-export const PortalShowcaseIllustration: React.FC = () => (
-  <div className="card-surface overflow-hidden border-slate-200 shadow-lg dark:border-slate-800">
-    <div className="grid md:grid-cols-12">
-      {/* Sidebar Preview */}
-      <div className="border-b border-slate-200 bg-slate-900 p-5 text-slate-300 md:col-span-4 md:border-b-0 md:border-r dark:border-slate-800">
-        <p className="font-display text-sm font-bold text-white">Partner &amp; Admin Workspace</p>
-        <p className="mt-1 text-xs text-slate-400">Role-isolated command centre</p>
-        <div className="mt-5 space-y-2 text-xs">
+        <div className="grid grid-cols-3 gap-3 text-center">
           {[
-            'Deals & Applications',
-            'Launch Milestones',
-            'Google Drive Deal Room',
-            'Deterministic Ledger',
-            'Referral Attribution',
-            'Support & Audit Trail'
-          ].map((item, i) => (
+            { title: 'Frontend UI', sub: 'Static React SPA' },
+            { title: 'Logic Engine', sub: 'Apps Script API' },
+            { title: 'Data & Files', sub: 'Sheets + Drive' }
+          ].map((node, i) => (
             <div
-              key={item}
-              className={`rounded-lg px-3 py-2 font-medium ${
-                i === 0 ? 'bg-blue-600 text-white' : 'bg-slate-800/60 text-slate-300'
-              }`}
+              key={node.title}
+              className="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-800/50"
             >
-              {item}
+              <div className="mx-auto mb-2 flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-xs font-bold text-white">
+                0{i + 1}
+              </div>
+              <p className="text-xs font-bold text-slate-900 dark:text-white">{node.title}</p>
+              <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">{node.sub}</p>
             </div>
           ))}
         </div>
       </div>
+    );
+  }
 
-      {/* Main Content Preview */}
-      <div className="space-y-4 p-6 md:col-span-8">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h4 className="font-display text-base font-bold text-slate-900 dark:text-white">
-              Transparent Execution &amp; Financial Accounting
-            </h4>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              Every milestone, document permission, and profit-share calculation is tracked in real time.
-            </p>
-          </div>
-          <TrendingUp className="h-5 w-5 text-emerald-600" />
+  if (variant === 'automation') {
+    return (
+      <div className="card-surface p-6">
+        <div className="mb-4 flex items-center justify-between">
+          <span className="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+            Autonomous Operations Engine
+          </span>
+          <Bot className="h-4 w-4 text-emerald-600" />
         </div>
-
-        <div className="grid gap-3 sm:grid-cols-3">
-          <div className="rounded-lg border border-slate-200 p-3 dark:border-slate-800">
-            <p className="text-[11px] font-semibold uppercase text-slate-500">Milestones</p>
-            <p className="mt-1 font-mono text-sm font-bold text-slate-900 dark:text-white">
-              Week 1 → Month 3
-            </p>
-          </div>
-          <div className="rounded-lg border border-slate-200 p-3 dark:border-slate-800">
-            <p className="text-[11px] font-semibold uppercase text-slate-500">Deal Room</p>
-            <p className="mt-1 font-mono text-sm font-bold text-slate-900 dark:text-white">
-              Drive Access Control
-            </p>
-          </div>
-          <div className="rounded-lg border border-slate-200 p-3 dark:border-slate-800">
-            <p className="text-[11px] font-semibold uppercase text-slate-500">Ledger</p>
-            <p className="mt-1 font-mono text-sm font-bold text-slate-900 dark:text-white">
-              Verified INR Splits
-            </p>
-          </div>
-        </div>
-
-        <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950">
-          <p className="text-xs font-semibold text-slate-700 dark:text-slate-200">
-            Human-in-the-Loop Governance
-          </p>
-          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-            No automated payment verification or contract approval happens without explicit Admin sign-off and an immutable Audit Log entry.
-          </p>
+        <div className="space-y-2.5">
+          {[
+            { id: 'AUT-01', label: 'Instant Lead Capture & Gmail Confirmation', state: 'Event Trigger' },
+            { id: 'AUT-02', label: 'Google Calendar Conflict-Free Demo Slot', state: 'Calendar Sync' },
+            { id: 'AUT-05', label: '72h Stalled Prospect Follow-Up (Quota Safe)', state: 'Daily 09:00' },
+            { id: 'AUT-09', label: 'Partner Subscription Renewal Alerts', state: '7d & 1d Prior' }
+          ].map((item) => (
+            <div
+              key={item.id}
+              className="flex items-center justify-between rounded-lg border border-slate-200 px-3 py-2 text-xs dark:border-slate-800"
+            >
+              <div className="flex items-center gap-2">
+                <span className="font-mono font-semibold text-blue-600 dark:text-blue-400">{item.id}</span>
+                <span className="font-medium text-slate-700 dark:text-slate-200">{item.label}</span>
+              </div>
+              <span className="rounded bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+                {item.state}
+              </span>
+            </div>
+          ))}
         </div>
       </div>
+    );
+  }
+
+  if (variant === 'ledger') {
+    return (
+      <div className="card-surface p-6">
+        <div className="mb-4 flex items-center justify-between">
+          <span className="text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+            Deterministic Settlement Formula
+          </span>
+          <TrendingUp className="h-4 w-4 text-blue-600" />
+        </div>
+        <div className="space-y-2 rounded-xl bg-slate-900 p-4 font-mono text-xs text-slate-100">
+          <div className="flex justify-between text-slate-400">
+            <span>Gross Venture Revenue</span>
+            <span>A</span>
+          </div>
+          <div className="flex justify-between text-slate-400">
+            <span>Verified Direct Costs</span>
+            <span>− B</span>
+          </div>
+          <div className="border-t border-slate-700 pt-2 flex justify-between font-semibold text-white">
+            <span>Net Distributable Profit</span>
+            <span>= max(0, A − B)</span>
+          </div>
+          <div className="flex justify-between font-bold text-emerald-400">
+            <span>Partner Share Payout</span>
+            <span>= Net × Share%</span>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="card-surface p-6">
+      <div className="mb-4 flex items-center justify-between">
+        <span className="text-xs font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+          Human-Approved Deal Room &amp; Handover
+        </span>
+        <FolderLock className="h-4 w-4 text-amber-600" />
+      </div>
+      <div className="grid grid-cols-2 gap-3 text-xs">
+        {[
+          { icon: <FolderLock className="h-4 w-4 text-blue-500" />, title: 'Drive Deal Room', desc: 'Auto-created on approval' },
+          { icon: <CalendarCheck className="h-4 w-4 text-emerald-500" />, title: 'Launch Milestones', desc: 'Week 1 to Month 3 tasks' },
+          { icon: <ShieldCheck className="h-4 w-4 text-amber-500" />, title: 'Role Isolation', desc: 'Partner-only access' },
+          { icon: <Activity className="h-4 w-4 text-indigo-500" />, title: 'Audit Trail', desc: 'Immutable action logs' }
+        ].map((card) => (
+          <div key={card.title} className="rounded-lg border border-slate-200 p-3 dark:border-slate-800">
+            <div className="mb-1.5">{card.icon}</div>
+            <p className="font-bold text-slate-900 dark:text-white">{card.title}</p>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400">{card.desc}</p>
+          </div>
+        ))}
+      </div>
     </div>
-  </div>
-);
+  );
+};
+
+/**
+ * Interactive Homepage Interface Showcase (clearly labelled as Interface Preview).
+ */
+export const DashboardShowcaseMockup: React.FC = () => {
+  const [activeTab, setActiveTab] = useState<'partner' | 'admin'>('partner');
+
+  return (
+    <div className="card-surface overflow-hidden shadow-lg">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-slate-50 px-5 py-3 dark:border-slate-800 dark:bg-slate-950">
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setActiveTab('partner')}
+            className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+              activeTab === 'partner'
+                ? 'bg-blue-600 text-white'
+                : 'text-slate-600 hover:bg-slate-200/70 dark:text-slate-300 dark:hover:bg-slate-800'
+            }`}
+          >
+            Partner &amp; Buyer Portal
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('admin')}
+            className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+              activeTab === 'admin'
+                ? 'bg-blue-600 text-white'
+                : 'text-slate-600 hover:bg-slate-200/70 dark:text-slate-300 dark:hover:bg-slate-800'
+            }`}
+          >
+            Founder Admin Command Centre
+          </button>
+        </div>
+        <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
+          Interface Architecture Preview
+        </span>
+      </div>
+
+      <div className="grid gap-6 p-6 md:grid-cols-3">
+        {activeTab === 'partner' ? (
+          <>
+            <div className="rounded-xl border border-slate-200 p-4 dark:border-slate-800">
+              <p className="text-xs font-semibold uppercase text-slate-400">Deal Room</p>
+              <p className="mt-1 font-display text-base font-bold text-slate-900 dark:text-white">
+                Drive Documentation &amp; Manuals
+              </p>
+              <p className="mt-2 text-xs text-slate-600 dark:text-slate-300">
+                Access pitch decks, technical handover guides, and onboarding templates tied strictly to your approved ventures.
+              </p>
+            </div>
+            <div className="rounded-xl border border-slate-200 p-4 dark:border-slate-800">
+              <p className="text-xs font-semibold uppercase text-slate-400">Launch Tracker</p>
+              <p className="mt-1 font-display text-base font-bold text-slate-900 dark:text-white">
+                Guided Week-by-Week Milestones
+              </p>
+              <p className="mt-2 text-xs text-slate-600 dark:text-slate-300">
+                Submit milestone evidence URLs and track live launch completion percentage from Week 1 through Month 3.
+              </p>
+            </div>
+            <div className="rounded-xl border border-slate-200 p-4 dark:border-slate-800">
+              <p className="text-xs font-semibold uppercase text-slate-400">Financial Transparency</p>
+              <p className="mt-1 font-display text-base font-bold text-slate-900 dark:text-white">
+                Verified Profit-Share Ledger
+              </p>
+              <p className="mt-2 text-xs text-slate-600 dark:text-slate-300">
+                Inspect every monthly revenue/cost breakdown, submit UTR payment references, and track referral attributions.
+              </p>
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="rounded-xl border border-slate-200 p-4 dark:border-slate-800">
+              <p className="text-xs font-semibold uppercase text-slate-400">Portfolio CMS</p>
+              <p className="mt-1 font-display text-base font-bold text-slate-900 dark:text-white">
+                31-Column Venture Manager
+              </p>
+              <p className="mt-2 text-xs text-slate-600 dark:text-slate-300">
+                Publish or update digital businesses directly into Google Sheets with instant cache invalidation and slug validation.
+              </p>
+            </div>
+            <div className="rounded-xl border border-slate-200 p-4 dark:border-slate-800">
+              <p className="text-xs font-semibold uppercase text-slate-400">Deal Approval</p>
+              <p className="mt-1 font-display text-base font-bold text-slate-900 dark:text-white">
+                1-Click Partner Provisioning
+              </p>
+              <p className="mt-2 text-xs text-slate-600 dark:text-slate-300">
+                Approve qualified leads to automatically provision Drive folders, partner roles, and launch milestone tasks.
+              </p>
+            </div>
+            <div className="rounded-xl border border-slate-200 p-4 dark:border-slate-800">
+              <p className="text-xs font-semibold uppercase text-slate-400">AI &amp; Automation</p>
+              <p className="mt-1 font-display text-base font-bold text-slate-900 dark:text-white">
+                Gemini Co-Pilot &amp; Audit Logs
+              </p>
+              <p className="mt-2 text-xs text-slate-600 dark:text-slate-300">
+                Generate qualification briefs, run quota-safe email campaigns, and review immutable security audit trails.
+              </p>
+            </div>
+          </>
+        )}
+      </div>
+    </div>
+  );
+};
+
+/**
+ * Reusable proportional bar visualizer for deterministic ROI & Analytics breakdowns.
+ */
+export const DeterministicBarChart: React.FC<{
+  items: Array<{ label: string; value: number; formatted: string; colorClass: string }>;
+}> = ({ items }) => {
+  const maxVal = Math.max(1, ...items.map((i) => i.value));
+  return (
+    <div className="space-y-3">
+      {items.map((item) => {
+        const pct = Math.min(100, Math.max(2, Math.round((item.value / maxVal) * 100)));
+        return (
+          <div key={item.label} className="space-y-1">
+            <div className="flex items-center justify-between text-xs">
+              <span className="font-medium text-slate-600 dark:text-slate-300">{item.label}</span>
+              <span className="font-mono font-bold tabular-nums text-slate-900 dark:text-white">
+                {item.formatted}
+              </span>
+            </div>
+            <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+              <div
+                className={`h-full rounded-full transition-all duration-300 ${item.colorClass}`}
+                style={{ width: `${pct}%` }}
+              />
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+};
